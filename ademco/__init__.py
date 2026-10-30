@@ -179,7 +179,7 @@ class AlarmPanel:
 
     async def _open_serial_connection(self) -> tuple[StreamReader, StreamWriter]:
         """Open the Ademco serial transport lazily to avoid import-time overhead."""
-        import serial_asyncio
+        import serial_asyncio_fast as serial_asyncio
 
         return await serial_asyncio.open_serial_connection(
             url=self.SERIAL_PORT,
